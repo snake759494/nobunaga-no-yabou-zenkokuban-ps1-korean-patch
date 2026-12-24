@@ -1,10 +1,10 @@
 # 노부나가의 야망 전국판 (PS1) 비공식 한글패치
 
-PS1 일본판 **信長の野望 全国版 (SLPS-01210)** 비공식 한국어 패치입니다. 모든 문장을 직접 번역했습니다. (v1.0, 2026-12-24)
+PS1 일본판 **信長の野望 全国版 (SLPS-01210)** 비공식 한국어 패치입니다. 모든 문장을 직접 번역했습니다. (v1.1, 2026-12-24)
 
 **[패치 다운로드](../../releases/latest)** · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
-릴리즈에는 패치 파일 `Nobunaga_no_Yabou_Zenkokuban_PS1_KO_v1.0.xdelta` (약 11MB, 무압축) 하나만 있습니다. 게임 원본과 완성 이미지는 제공하지 않습니다.
+릴리즈에는 패치 파일 `Nobunaga_no_Yabou_Zenkokuban_PS1_KO_v1.1.xdelta` (약 11MB, 무압축) 하나만 있습니다. 게임 원본과 완성 이미지는 제공하지 않습니다.
 
 ![타이틀](docs/images/01_title.png)
 
@@ -22,11 +22,11 @@ PS1 일본판 **信長の野望 全国版 (SLPS-01210)** 비공식 한국어 패
 | 원본 Track 1 MD5 | `b1110339d575fa4976548e803136d12c` |
 | 원본 Track 1 SHA-1 | `429e6a859ff55ba53dc4f0450b7ba6f31ff91dc8` |
 | 원본 Track 1 SHA-256 | `93c1c3f48173a4a4b2caa9dd972d0c15978bea3233cc337a7fe1df4e158c3633` |
-| xdelta 크기 | 11,791,785 바이트 |
-| xdelta SHA-256 | `ca23038fc096cbc7268fc46e8f58df51ec7b91d3365ce70b6106c1d6009e2baf` |
+| xdelta 크기 | 11,791,738 바이트 |
+| xdelta SHA-256 | `fe22a20b7286a638ea56c684ed4dafa862fdb538e3def6aaae8de55415ff3161` |
 | 결과 Track 1 크기 | 81,195,744 바이트 (원본과 같음) |
-| 결과 Track 1 MD5 | `95b0418890cb4136af65be4d599c49c5` |
-| 결과 Track 1 SHA-256 | `980275339809966d74d7c0b9e5db5b56bcaf723b067a292e47bcb2181f2f2cbe` |
+| 결과 Track 1 MD5 | `2cda4c34460f6076789ef709a23a926d` |
+| 결과 Track 1 SHA-256 | `c8216e94948b96d1ae691443e402d7b669bb8d0a565eea7b0ff9945c895301dd` |
 
 ## 적용 방법
 1. 위 해시와 일치하는 **원본 `.bin`/`.cue`** (트랙 2개)를 준비합니다. CHD·PBP·ECM 등으로 변환한 이미지에는 적용할 수 없습니다.
@@ -35,7 +35,7 @@ PS1 일본판 **信長の野望 全国版 (SLPS-01210)** 비공식 한국어 패
    ```
 2. xdeltaUI 같은 도구로 **Track 1** 에 xdelta를 적용합니다. (Patch = xdelta, Source File = 원본 Track 1 BIN, Output File = 새 파일명)
    ```
-   xdelta3 -d -s "Nobunaga no Yabou - Zenkokuban (Japan) (Track 1).bin" Nobunaga_no_Yabou_Zenkokuban_PS1_KO_v1.0.xdelta "Nobunaga no Yabou - Zenkokuban (Korean) (Track 1).bin"
+   xdelta3 -d -s "Nobunaga no Yabou - Zenkokuban (Japan) (Track 1).bin" Nobunaga_no_Yabou_Zenkokuban_PS1_KO_v1.1.xdelta "Nobunaga no Yabou - Zenkokuban (Korean) (Track 1).bin"
    ```
 3. Track 2(음악)는 원본을 그대로 씁니다. 결과 파일을 원본과 같은 폴더에 두세요.
 4. 원본 `.cue` 를 복사해 이름을 바꾸고, 첫 번째 `FILE "..."` 줄만 새 Track 1 파일명으로 고칩니다.
@@ -63,6 +63,7 @@ PS1 일본판 **信長の野望 全国版 (SLPS-01210)** 비공식 한국어 패
 - 원본 → xdelta → 결과가 바이트 단위로 같고, 바뀐 섹터의 오류 검사도 통과했습니다.
 - 번역문 약 1,150개를 게임의 메시지 창에 하나씩 띄워 글자 깨짐과 창 넘침을 자동 검사했습니다.
 - 에뮬레이터에서 치트를 써 가며 시나리오 5개의 시작, 각 명령, 전투, 재해, 저장과 불러오기, 이름 변경, 여러 명 플레이 설정, 패배, 천하통일과 엔딩 영상을 확인했습니다. 통일 장면은 조건을 강제로 맞춰 띄웠습니다.
+- 모반, 잇키, 혼노지의 변, 동맹·혼인 제안은 확률과 조건을 바꿔 장면을 띄워 확인했습니다. 혼노지의 변의 두 결말은 전투를 끝까지 치르지 않고 결말 부분만 불러서 봤습니다.
 - **처음부터 끝까지 정상적으로 이어서 플레이하지는 않았습니다.** 일부 사건은 실제 상황이 아니라 문구만 확인했습니다.
 - 위 해시와 같은 이미지에만 적용하세요.
 - **PS1 실기에서는 확인하지 않았습니다.**
