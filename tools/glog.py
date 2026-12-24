@@ -24,9 +24,8 @@ _M=None
 def table():
     global _M
     if _M is None:
-        D=open('work/new/PROGRAM/SLPS_012.10','rb').read();import re
-        s=open('tools/build.py',encoding='utf8').read();_M={}
-        import json;_M=json.load(open('work/code.json'));_M={int(k):v for k,v in _M.items()}
+        import json
+        _M={int(k):v for k,v in json.load(open('work/code.json')).items()}
     return _M
 def put(e):
     e(cmd='write',addr='%x'%L,hex='00000000');e(cmd='write',addr='%x'%H,hex=C.hex());e(cmd='write',addr='8004d760',hex=J.hex())

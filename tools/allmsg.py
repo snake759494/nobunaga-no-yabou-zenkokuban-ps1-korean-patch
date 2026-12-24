@@ -2,7 +2,7 @@
 import sys,os,re,time,threading;sys.path.insert(0,'tools');SH=(sys.argv[1:]+['0/1'])[0].split('/');sys.argv=['x']
 exec(open('tools/build.py',encoding='utf8').read().split('# ---- 문자열 배치')[0])
 import glog
-from emu import Emu
+from emu import Emu;from upd import upd
 from concurrent.futures import ThreadPoolExecutor as TP
 from PIL import Image
 def nm(s,k):  # %s 채우기
@@ -18,7 +18,7 @@ def go(p):
     while 1:
         with lock: x=next(it,None)
         if x is None: return
-        o,t,k=x;e(cmd='load',path=s);glog.put(e)
+        o,t,k=x;e(cmd='load',path=s);upd(e);glog.put(e)
         e(cmd='write',addr='801dc000',hex=(nm(t,k)+b'\0').hex());e(cmd='write',addr='8001dde0',hex='1e80043c');e(cmd='write',addr='8001dde4',hex='00c08424')
         e.tap('a',4,40);L=[l for l in glog.get(e) if l[1]>=170]
         bad=[]
@@ -32,7 +32,7 @@ def go(p):
         if bad: q='work/s/_a%d.png'%p;e.shot(q);q=Image.open(q).convert('RGB').resize((350,240)).crop((0,170,350,240))
         with lock: R.append((o,k,t,bad,' / '.join(l[2] for l in L),q))
 t=time.time()
-with TP(6) as x: list(x.map(go,range(47310,47316)))
+with TP(6) as x: list(x.map(go,[int(p) for p in os.environ.get('PORTS','47310 47311 47312 47313 47314 47315').split()]))
 R.sort(key=lambda r:r[:2]);B_=[r for r in R if r[3]]
 open('work/allmsg.txt','w',encoding='utf8').write('\n'.join('%x|%s|%s|%s'%(r[0],r[2],','.join(r[3]),r[4]) for r in R))
 print('검사',len(R),'이상',len(B_),'%.0f초'%(time.time()-t))
