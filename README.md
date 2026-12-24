@@ -6,7 +6,7 @@ PS1 일본판 **信長の野望 全国版 (SLPS-01210)** 비공식 한국어 패
 
 릴리즈에는 패치 파일 `Nobunaga_no_Yabou_Zenkokuban_PS1_KO_v1.1.xdelta` (약 11MB, 무압축) 하나만 있습니다. 게임 원본과 완성 이미지는 제공하지 않습니다.
 
-![타이틀](docs/images/01_title.png)
+![타이틀](docs/images/01_ti08.png)
 
 ## 게임 소개
 
