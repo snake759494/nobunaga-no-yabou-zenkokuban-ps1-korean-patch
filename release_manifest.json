@@ -1,0 +1,29 @@
+{
+  "version": "v1.0",
+  "game": "Nobunaga no Yabou - Zenkokuban (Japan) SLPS-01210",
+  "patches": [
+    {
+      "source_name": "Nobunaga no Yabou - Zenkokuban (Japan) (Track 1).bin",
+      "result_name": "Nobunaga no Yabou - Zenkokuban (Korean) (Track 1).bin",
+      "xdelta": "Nobunaga_no_Yabou_Zenkokuban_PS1_KO_v1.0.xdelta",
+      "xdelta_hash": {
+        "size": 11791785,
+        "md5": "e07b9ec0cf03dc8b2046555c2db9e15d",
+        "sha1": "5849562aaac8fed834153323dddf10beb6e46363",
+        "sha256": "ca23038fc096cbc7268fc46e8f58df51ec7b91d3365ce70b6106c1d6009e2baf"
+      },
+      "source": {
+        "size": 81195744,
+        "md5": "b1110339d575fa4976548e803136d12c",
+        "sha1": "429e6a859ff55ba53dc4f0450b7ba6f31ff91dc8",
+        "sha256": "93c1c3f48173a4a4b2caa9dd972d0c15978bea3233cc337a7fe1df4e158c3633"
+      },
+      "result": {
+        "size": 81195744,
+        "md5": "95b0418890cb4136af65be4d599c49c5",
+        "sha1": "b81d2dced479936af9c03c9a12d76d58a59fd375",
+        "sha256": "980275339809966d74d7c0b9e5db5b56bcaf723b067a292e47bcb2181f2f2cbe"
+      }
+    }
+  ]
+}
